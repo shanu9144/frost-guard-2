@@ -1,0 +1,55 @@
+{
+    "description": "Recovery cooldown and lifecycle: an incident only closes once continuous nominal telemetry has lasted the configured cooldown; a breach inside the cooldown resets the timer.",
+    "events": [
+        {
+            "event_id": "evt-cooldown-001",
+            "vehicle_id": "VEH-9200",
+            "container_id": "CNT-L13",
+            "shipment_id": "SHP-L13",
+            "sequence": 1,
+            "timestamp": 1700020000.0,
+            "temperature_c": 13.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-cooldown-002",
+            "vehicle_id": "VEH-9200",
+            "container_id": "CNT-L13",
+            "shipment_id": "SHP-L13",
+            "sequence": 2,
+            "timestamp": 1700020030.0,
+            "temperature_c": 3.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-cooldown-003",
+            "vehicle_id": "VEH-9200",
+            "container_id": "CNT-L13",
+            "shipment_id": "SHP-L13",
+            "sequence": 3,
+            "timestamp": 1700020180.0,
+            "temperature_c": 3.2,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "cooldown_seconds": 120,
+        "not_closed_before_cooldown_event": "evt-cooldown-002",
+        "closed_on_event": "evt-cooldown-003",
+        "closed_incident_types": [
+            "REFRIGERATION_FAILURE"
+        ]
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "description": "Cross-event security and thermal correlation: a thermal incident and a cargo-security incident arrive on separate events for the same shipment, then a combined CRITICAL incident is raised by correlation.",
+    "events": [
+        {
+            "event_id": "evt-xcorr-001",
+            "vehicle_id": "VEH-9300",
+            "container_id": "CNT-M14",
+            "shipment_id": "SHP-M14",
+            "sequence": 1,
+            "timestamp": 1700030000.0,
+            "temperature_c": 13.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-xcorr-002",
+            "vehicle_id": "VEH-9300",
+            "container_id": "CNT-M14",
+            "shipment_id": "SHP-M14",
+            "sequence": 2,
+            "timestamp": 1700030060.0,
+            "temperature_c": 3.5,
+            "door_open": true,
+            "movement": false,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "first_event_incident_types": [
+            "REFRIGERATION_FAILURE"
+        ],
+        "correlating_event_id": "evt-xcorr-002",
+        "correlated_incident_type": "COMBINED_CARGO_SECURITY_AND_THERMAL_INCIDENT",
+        "correlated_evidence": [
+            "cross_event_security_thermal_correlation"
+        ],
+        "risk_level": "CRITICAL"
+    }
+}

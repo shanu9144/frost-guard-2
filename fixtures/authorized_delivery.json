@@ -1,0 +1,25 @@
+{
+    "description": "Authorized delivery: door open at an approved geofence, movement stopped.",
+    "events": [
+        {
+            "event_id": "evt-delivery-001",
+            "vehicle_id": "VEH-1002",
+            "container_id": "CNT-B02",
+            "sequence": 10,
+            "timestamp": 1700001000.0,
+            "temperature_c": 3.1,
+            "door_open": true,
+            "movement": false,
+            "movement_authorized": true,
+            "geofence_id": "GF-DELIVERY-DOCK",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [
+            "SUSPICIOUS_CARGO_ACCESS"
+        ],
+        "risk_level": "MEDIUM",
+        "note": "Door open while stationary and authorized is logged as cargo access for review, at MEDIUM risk."
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "description": "Unauthorized vehicle movement: movement reported with movement_authorized=false.",
+    "events": [
+        {
+            "event_id": "evt-unauth-001",
+            "vehicle_id": "VEH-2001",
+            "container_id": "CNT-C03",
+            "sequence": 1,
+            "timestamp": 1700002000.0,
+            "temperature_c": 2.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": false,
+            "geofence_id": "GF-DEPOT",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [
+            "UNAUTHORIZED_VEHICLE_MOVEMENT"
+        ],
+        "risk_level": "HIGH",
+        "evidence_contains": [
+            "movement_without_authorization"
+        ]
+    }
+}

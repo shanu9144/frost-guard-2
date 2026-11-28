@@ -1,0 +1,30 @@
+{
+    "description": "Suspicious cargo access: door open while the vehicle is moving without authorization.",
+    "events": [
+        {
+            "event_id": "evt-cargo-001",
+            "vehicle_id": "VEH-3001",
+            "container_id": "CNT-D04",
+            "sequence": 1,
+            "timestamp": 1700003000.0,
+            "temperature_c": 3.0,
+            "door_open": true,
+            "movement": true,
+            "movement_authorized": false,
+            "geofence_id": "GF-UNKNOWN",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [
+            "UNAUTHORIZED_VEHICLE_MOVEMENT",
+            "SUSPICIOUS_CARGO_ACCESS"
+        ],
+        "risk_level": "CRITICAL",
+        "evidence_contains": [
+            "door_open",
+            "door_open_while_moving",
+            "door_open_without_authorization"
+        ]
+    }
+}

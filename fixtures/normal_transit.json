@@ -1,0 +1,35 @@
+{
+    "description": "Normal transit: authorized movement, cold chain nominal, doors closed.",
+    "events": [
+        {
+            "event_id": "evt-normal-001",
+            "vehicle_id": "VEH-1001",
+            "container_id": "CNT-A01",
+            "sequence": 1,
+            "timestamp": 1700000000.0,
+            "temperature_c": 2.5,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-DEPOT",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-normal-002",
+            "vehicle_id": "VEH-1001",
+            "container_id": "CNT-A01",
+            "sequence": 2,
+            "timestamp": 1700000060.0,
+            "temperature_c": 2.7,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [],
+        "risk_level": "LOW"
+    }
+}

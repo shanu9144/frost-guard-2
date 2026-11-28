@@ -1,0 +1,91 @@
+# =============================================================================
+# .gitignore — things that must NEVER be pushed to GitHub
+# Project: geofence / event-processing transform service
+# =============================================================================
+
+# --- Secrets & environment (NEVER commit real values) ------------------------
+.env
+.env.*
+!.env.example
+*.env.local
+*.env.production
+*.env.staging
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# --- Python bytecode / build artefacts --------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+build/
+dist/
+sdist/
+wheels/
+*.whl
+pip-wheel-metadata/
+
+# --- Virtual environments (never commit; recreated from requirements.txt) ---
+.venv/
+venv/
+env/
+ENV/
+.graphify-venv/
+
+# --- Test / coverage artefacts (generated, not source) ----------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+verification-results.xml
+
+# --- Tooling caches ---------------------------------------------------------
+.mypy_cache/
+.ruff_cache/
+.cache/
+graphify-out/
+
+# --- Logs & runtime output --------------------------------------------------
+*.log
+logs/
+/tmp/health
+*.pid
+*.pid.lock
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Local data / scratch fixtures ------------------------------------------
+fixtures/local/
+*.local.json
+scratch/
+tmp/
+
+# --- Editors & OS -----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Keep these tracked (explicitly NOT ignored) ----------------------------
+!requirements.txt
+!env_variables.json
+!.env.example
+!Dockerfile
+!README.md
+!pytest.ini
+

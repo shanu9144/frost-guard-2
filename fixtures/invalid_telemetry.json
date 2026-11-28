@@ -1,0 +1,54 @@
+{
+    "description": "Invalid telemetry: structurally and semantically broken records that must be routed to the DLQ, never crash the pipeline.",
+    "events": [
+        {
+            "case": "not_json",
+            "raw": "{ this is not json"
+        },
+        {
+            "case": "missing_event_id",
+            "raw": {
+                "vehicle_id": "VEH-8001",
+                "sequence": 1,
+                "timestamp": 1700008000.0
+            }
+        },
+        {
+            "case": "negative_sequence",
+            "raw": {
+                "event_id": "evt-bad-002",
+                "vehicle_id": "VEH-8001",
+                "sequence": -3,
+                "timestamp": 1700008000.0
+            }
+        },
+        {
+            "case": "temperature_out_of_range",
+            "raw": {
+                "event_id": "evt-bad-003",
+                "vehicle_id": "VEH-8001",
+                "sequence": 2,
+                "timestamp": 1700008060.0,
+                "temperature_c": 9999.0
+            }
+        },
+        {
+            "case": "wrong_flag_type",
+            "raw": {
+                "event_id": "evt-bad-004",
+                "vehicle_id": "VEH-8001",
+                "sequence": 3,
+                "timestamp": 1700008120.0,
+                "door_open": "yes"
+            }
+        },
+        {
+            "case": "null_payload",
+            "raw": null
+        }
+    ],
+    "expected": {
+        "all_rejected": true,
+        "dlq_routed": true
+    }
+}

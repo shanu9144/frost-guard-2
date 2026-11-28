@@ -1,0 +1,42 @@
+{
+    "description": "Separate state per vehicle and shipment: the same vehicle carries two shipments; a breach on one must not contaminate the other's state or incidents.",
+    "events": [
+        {
+            "event_id": "evt-ship-001",
+            "vehicle_id": "VEH-9100",
+            "container_id": "CNT-K11",
+            "shipment_id": "SHP-K11",
+            "sequence": 1,
+            "timestamp": 1700010000.0,
+            "temperature_c": 13.5,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-ship-002",
+            "vehicle_id": "VEH-9100",
+            "container_id": "CNT-K12",
+            "shipment_id": "SHP-K12",
+            "sequence": 1,
+            "timestamp": 1700010000.0,
+            "temperature_c": 2.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "breach_shipment": "SHP-K11",
+        "breach_incident_types": [
+            "REFRIGERATION_FAILURE"
+        ],
+        "clean_shipment": "SHP-K12",
+        "clean_incident_types": [],
+        "clean_status_healthy": true
+    }
+}

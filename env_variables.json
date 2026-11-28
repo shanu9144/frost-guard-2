@@ -1,0 +1,194 @@
+[
+    {
+        "env_name": "KAFKA_BOOTSTRAP_SERVERS",
+        "variable_type": "String",
+        "mandatory": true,
+        "about_variable": "Kafka broker address"
+    },
+    {
+        "env_name": "KAFKA_SECURITY_PROTOCOL",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "SASL_PLAINTEXT",
+        "about_variable": "Kafka security protocol"
+    },
+    {
+        "env_name": "KAFKA_SASL_MECHANISM",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "SCRAM-SHA-512",
+        "about_variable": "Kafka SASL mechanism"
+    },
+    {
+        "env_name": "KAFKA_SASL_USERNAME",
+        "variable_type": "String",
+        "mandatory": true,
+        "about_variable": "Kafka SASL username"
+    },
+    {
+        "env_name": "KAFKA_SASL_PASSWORD",
+        "variable_type": "Password",
+        "mandatory": true,
+        "about_variable": "Kafka SASL password"
+    },
+    {
+        "env_name": "KAFKA_CONSUMER_GROUP_ID",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard-correlator",
+        "about_variable": "Kafka consumer group id"
+    },
+    {
+        "env_name": "KAFKA_TOPIC_PREFIX",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_",
+        "about_variable": "Kafka topic name prefix"
+    },
+    {
+        "env_name": "KAFKA_INPUT_TOPIC",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard.telemetry.v2",
+        "about_variable": "Telemetry input topic"
+    },
+    {
+        "env_name": "KAFKA_OUTPUT_TOPIC",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard.telemetry.v2",
+        "about_variable": "Primary output topic"
+    },
+    {
+        "env_name": "KAFKA_STATUS_TOPIC",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard.status",
+        "about_variable": "Enriched status output topic"
+    },
+    {
+        "env_name": "KAFKA_INCIDENT_TOPIC",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard.incidents",
+        "about_variable": "Detected incidents topic"
+    },
+    {
+        "env_name": "KAFKA_DLQ_TOPIC",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "x0-team_frostguard.dlq",
+        "about_variable": "Dead-letter topic"
+    },
+    {
+        "env_name": "KAFKA_AUTO_OFFSET_RESET",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "earliest",
+        "about_variable": "Offset reset policy"
+    },
+    {
+        "env_name": "KAFKA_ENABLE_AUTO_COMMIT",
+        "variable_type": "Boolean",
+        "mandatory": false,
+        "default_value": false,
+        "about_variable": "Enable Kafka auto commit"
+    },
+    {
+        "env_name": "KAFKA_CLIENT_ID",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "frostguard-correlator",
+        "about_variable": "Kafka client identifier"
+    },
+    {
+        "env_name": "HEALTH_FILE_PATH",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "/tmp/health",
+        "about_variable": "Liveness signal file path"
+    },
+    {
+        "env_name": "MAX_RETRIES",
+        "variable_type": "Integer",
+        "mandatory": false,
+        "default_value": 5,
+        "about_variable": "Max publish retry attempts"
+    },
+    {
+        "env_name": "RETRY_BASE_DELAY_SECONDS",
+        "variable_type": "Float",
+        "mandatory": false,
+        "default_value": 0.5,
+        "about_variable": "Initial retry backoff delay"
+    },
+    {
+        "env_name": "RETRY_MAX_DELAY_SECONDS",
+        "variable_type": "Float",
+        "mandatory": false,
+        "default_value": 30.0,
+        "about_variable": "Maximum retry backoff delay"
+    },
+    {
+        "env_name": "DUPLICATE_WINDOW_SIZE",
+        "variable_type": "Integer",
+        "mandatory": false,
+        "default_value": 1000,
+        "about_variable": "Duplicate suppression window"
+    },
+    {
+        "env_name": "THERMAL_HIGH_THRESHOLD_C",
+        "variable_type": "Float",
+        "mandatory": false,
+        "default_value": 8.0,
+        "about_variable": "High temperature threshold"
+    },
+    {
+        "env_name": "THERMAL_CRITICAL_THRESHOLD_C",
+        "variable_type": "Float",
+        "mandatory": false,
+        "default_value": 12.0,
+        "about_variable": "Critical temperature threshold"
+    },
+    {
+        "env_name": "THERMAL_EXPOSURE_ALPHA",
+        "variable_type": "Float",
+        "mandatory": false,
+        "default_value": 0.01,
+        "about_variable": "Illustrative exposure weight"
+    },
+    {
+        "env_name": "UNAUTHORIZED_MOVEMENT_GRACE_SECONDS",
+        "variable_type": "Integer",
+        "mandatory": false,
+        "default_value": 60,
+        "about_variable": "Unauthorized movement grace period"
+    },
+    {
+        "env_name": "INCIDENT_RECOVERY_COOLDOWN_SECONDS",
+        "variable_type": "Integer",
+        "mandatory": false,
+        "default_value": 120,
+        "about_variable": "Incident recovery cooldown"
+    },
+    {
+        "env_name": "SHIPMENT_KEY_FIELD",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "shipment_id",
+        "about_variable": "Shipment state key field"
+    },
+    {
+        "env_name": "ALLOWED_GEOFENCE_IDS",
+        "variable_type": "String",
+        "mandatory": false,
+        "about_variable": "Comma-separated allowed geofences"
+    },
+    {
+        "env_name": "LOG_LEVEL",
+        "variable_type": "String",
+        "mandatory": false,
+        "default_value": "INFO",
+        "about_variable": "Application log level"
+    }
+]

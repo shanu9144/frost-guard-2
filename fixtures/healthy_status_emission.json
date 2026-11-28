@@ -1,0 +1,26 @@
+{
+    "description": "Continuous enriched status: a healthy vehicle produces no incidents but still emits a status record marked healthy.",
+    "events": [
+        {
+            "event_id": "evt-healthy-001",
+            "vehicle_id": "VEH-9001",
+            "container_id": "CNT-J10",
+            "shipment_id": "SHP-9001-A",
+            "sequence": 1,
+            "timestamp": 1700009000.0,
+            "temperature_c": 3.1,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [],
+        "status_emitted": true,
+        "status_healthy": true,
+        "status_risk_level": "LOW",
+        "status_open_incident_count": 0
+    }
+}

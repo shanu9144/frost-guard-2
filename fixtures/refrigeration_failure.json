@@ -1,0 +1,54 @@
+{
+    "description": "Refrigeration failure: temperature climbs from nominal to above the critical threshold.",
+    "events": [
+        {
+            "event_id": "evt-reefer-001",
+            "vehicle_id": "VEH-4001",
+            "container_id": "CNT-E05",
+            "sequence": 1,
+            "timestamp": 1700004000.0,
+            "temperature_c": 3.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-reefer-002",
+            "vehicle_id": "VEH-4001",
+            "container_id": "CNT-E05",
+            "sequence": 2,
+            "timestamp": 1700004060.0,
+            "temperature_c": 9.5,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-reefer-003",
+            "vehicle_id": "VEH-4001",
+            "container_id": "CNT-E05",
+            "sequence": 3,
+            "timestamp": 1700004120.0,
+            "temperature_c": 13.2,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "incident_types": [
+            "REFRIGERATION_FAILURE"
+        ],
+        "risk_level": "CRITICAL",
+        "evidence_contains": [
+            "temperature_above_critical_threshold"
+        ],
+        "exposure_positive": true
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "description": "Repeated and out-of-order events: a duplicate of an already-seen event, then an event whose sequence regresses.",
+    "events": [
+        {
+            "event_id": "evt-order-001",
+            "vehicle_id": "VEH-7001",
+            "container_id": "CNT-H08",
+            "sequence": 5,
+            "timestamp": 1700007000.0,
+            "temperature_c": 9.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-order-001",
+            "vehicle_id": "VEH-7001",
+            "container_id": "CNT-H08",
+            "sequence": 5,
+            "timestamp": 1700007000.0,
+            "temperature_c": 9.0,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        },
+        {
+            "event_id": "evt-order-000",
+            "vehicle_id": "VEH-7001",
+            "container_id": "CNT-H08",
+            "sequence": 4,
+            "timestamp": 1700006940.0,
+            "temperature_c": 9.2,
+            "door_open": false,
+            "movement": true,
+            "movement_authorized": true,
+            "geofence_id": "GF-CORRIDOR",
+            "event_type": "telemetry"
+        }
+    ],
+    "expected": {
+        "duplicate_event_id": "evt-order-001",
+        "duplicate_index": 1,
+        "out_of_order_event_id": "evt-order-000",
+        "incident_types": [
+            "REFRIGERATION_FAILURE"
+        ]
+    }
+}
